@@ -1,0 +1,18 @@
+/* Homepage startup logo: vintage Logo Intro clip (stable 1920x1080) in the .hero-enter overlay.
+   Edge fade (Guy, 2026-12-04): the clip is faded to fully transparent well inside its borders,
+   so the logo floats on the site navy with no box, border or frame line. Size is unchanged from
+   .hero-enter-logo in layout-c-2026-12-03.css: width min(480px,82vw), max-height 60vh. */
+.hero-enter-video{
+  aspect-ratio:16/9;object-fit:cover;background:transparent;
+  /* The logo fills about 47% of the clip frame; scale it so it shows at the same size as the static logo it replaces
+     (about 480px wide, 320px on a phone). The mask fades the scaled edges to transparent, so nothing spills past the screen. */
+  transform:scale(2.12);transform-origin:50% 50%;
+  /* Shift the clip's #0A1735 background onto the site navy #001B35 so the area around the logo does not read as a lighter patch. */
+  -webkit-filter:url(#fgcg-intro-navy);filter:url(#fgcg-intro-navy);
+  -webkit-mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 0,#000 56%,rgba(0,0,0,.6) 69%,rgba(0,0,0,.2) 81%,rgba(0,0,0,0) 90%);
+  mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 0,#000 56%,rgba(0,0,0,.6) 69%,rgba(0,0,0,.2) 81%,rgba(0,0,0,0) 90%);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+}
+/* Fallback: the static logo is hidden unless the clip fails to load or play. */
+.hero-enter-video[hidden],.hero-enter-fallback[hidden]{display:none}
